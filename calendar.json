@@ -530,7 +530,7 @@
  },
  {
   "id": 35,
-  "status": "klaar",
+  "status": "gepost",
   "planned_by": "claude",
   "planned_on": "2026-11-22",
   "type": "klinkers",
@@ -539,7 +539,9 @@
   "hint": "Een grote bruine pit uit het regenwoud, lekker als tussendoortje.",
   "scene": "A busy open-air market with stalls of tropical fruit and vegetables",
   "outfit": "Beige oversized tee, dark cargo shorts, denim jacket, white sneakers",
-  "layers": null
+  "layers": null,
+  "made_on": "2026-12-01",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2026-12-01-35/GBYKE_2026-12-01_klinkers_paranoto.mp4"
  },
  {
   "id": 36,
