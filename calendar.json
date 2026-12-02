@@ -545,7 +545,7 @@
  },
  {
   "id": 36,
-  "status": "klaar",
+  "status": "gepost",
   "planned_by": "claude",
   "planned_on": "2026-11-22",
   "type": "tweewoorden",
@@ -557,7 +557,9 @@
   "words": [
    "huis",
    "baas"
-  ]
+  ],
+  "made_on": "2026-12-02",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2026-12-02-36/GBYKE_2026-12-02_tweewoorden_osobasi.mp4"
  },
  {
   "id": 37,
