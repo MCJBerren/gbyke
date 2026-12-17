@@ -1,7 +1,7 @@
 """Automatic cover: OpenAI scene with the avatar (via Make) + quiz-name card and Spang Torie logo (fixed style)."""
 import json, os, urllib.request
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-COVER_HOOK = 'https://hook.eu2.make.com/b5d9vrdej87l86xqjiq8wp24jn7pck9a'
+COVER_HOOK = os.environ.get('MAKE_COVER_HOOK_URL', '')                 # GitHub secret MAKE_COVER_HOOK_URL
 FONT_URL = 'https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Bold.ttf'
 DARK = (31, 19, 0)
 PALETTE = [(221, 97, 74), (249, 203, 64), (115, 165, 128), (244, 134, 104)]   # rood, geel, groen, zalm (rotating)
@@ -29,6 +29,7 @@ def scene_prompt(e):
 def make_cover(e, out_dir, logo_path):
     font = os.path.join(out_dir, 'Poppins-Bold.ttf')
     if not os.path.exists(font): urllib.request.urlretrieve(FONT_URL, font)
+    if not COVER_HOOK: raise RuntimeError('Secret MAKE_COVER_HOOK_URL ontbreekt')
     req = urllib.request.Request(COVER_HOOK, data=json.dumps({'prompt': scene_prompt(e), 'file_name': f"gbyke_scene_{e['id']}_{e['answer']}.jpg"}).encode(),
                                  headers={'Content-Type': 'application/json'})
     raw = os.path.join(out_dir, 'scene.jpg'); open(raw, 'wb').write(urllib.request.urlopen(req, timeout=300).read())

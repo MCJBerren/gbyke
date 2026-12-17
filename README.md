@@ -17,7 +17,9 @@ in Metricool as an Instagram + Facebook Reel for **18:00** on the **Gebroiki Yu 
    (including the `.github` folder – on a Mac press Cmd+Shift+. to show hidden folders). **Commit changes**.
 4. Go to **Settings → Secrets and variables → Actions → New repository secret**:
    - Name: `MAKE_WEBHOOK_URL`
-   - Value: `https://hook.eu2.make.com/x95918b3q3nlxlddk8hcq46l7f9r1s9m`
+   - Value: the webhook URL of the Make scenario *GBYKE – daily quiz publisher* (never put it in this repo)
+   - Add three more secrets the same way: `MAKE_COVER_HOOK_URL` (*cover scene*), `MAKE_DICT_HOOK_URL` (*dictionary feed*)
+     and `MAKE_CLAUDE_HOOK_URL` (*Claude quiz planner*).
 5. Go to **Settings → Actions → General → Workflow permissions** → choose **Read and write permissions** → Save.
 6. Test: **Actions** tab → **GBYKE daily quiz** → **Run workflow**. After ±30 minutes the video and the GOEDKEUREN note are on Drive – ask Claude to show it.
 From then on it runs by itself every morning.

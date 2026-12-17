@@ -24,6 +24,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          MAKE_COVER_HOOK_URL: ${{ secrets.MAKE_COVER_HOOK_URL }}
+          MAKE_DICT_HOOK_URL: ${{ secrets.MAKE_DICT_HOOK_URL }}
+          MAKE_CLAUDE_HOOK_URL: ${{ secrets.MAKE_CLAUDE_HOOK_URL }}
         run: python scripts/daily.py
       - name: Save calendar status
         run: |

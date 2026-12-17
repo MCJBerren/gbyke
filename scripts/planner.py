@@ -3,8 +3,8 @@
 import csv, io, json, random, re, urllib.request, datetime, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import rules
-DICT_HOOK = 'https://hook.eu2.make.com/t7l68iyt2nq1804dk8y87j5cy21i2yz3'
-CLAUDE_HOOK = 'https://hook.eu2.make.com/advxg31wkv83sa307tsbwa16ija8ns7v'
+DICT_HOOK = os.environ.get('MAKE_DICT_HOOK_URL', '')                   # GitHub secret MAKE_DICT_HOOK_URL
+CLAUDE_HOOK = os.environ.get('MAKE_CLAUDE_HOOK_URL', '')               # GitHub secret MAKE_CLAUDE_HOOK_URL
 ORDER = ['piramide', 'husselaar', 'cryptisch', 'code', 'klinkers', 'tweewoorden']
 LAYERS = [4, 5, 6, 7]
 # never: Winti / spiritual practice, curse words, vulgar or crude language, sex, body parts, STI/STD
@@ -17,6 +17,7 @@ BAD_MARKERS = [r'winti', r'obia', r'bonu', r'afgod', r'tover', r'vloek', r'schel
 BAD_RE = re.compile('|'.join(BAD_MARKERS))
 
 def post(url, payload, timeout=300):
+    if not url: raise RuntimeError('Make-webhook-secret ontbreekt (MAKE_DICT_HOOK_URL / MAKE_CLAUDE_HOOK_URL)')
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json'})
     return urllib.request.urlopen(req, timeout=timeout).read()
 
