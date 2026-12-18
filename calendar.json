@@ -563,7 +563,7 @@
  },
  {
   "id": 37,
-  "status": "klaar",
+  "status": "gepost",
   "planned_by": "claude",
   "planned_on": "2026-11-22",
   "type": "piramide",
@@ -586,7 +586,9 @@
    "kan",
    "bijenwas",
    "dans"
-  ]
+  ],
+  "made_on": "2026-12-18",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2026-12-18-37/GBYKE_2026-12-18_piramide_kaiman.mp4"
  },
  {
   "id": 38,
