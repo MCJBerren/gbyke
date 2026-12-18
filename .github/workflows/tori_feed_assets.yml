@@ -1,0 +1,24 @@
+name: Tori feed assets
+# One-off: stores the fixed media of the Tori feed (jingle, tutor "download the Tori app" clip)
+# in the release tori-feed-assets, where the render job picks them up.
+on:
+  workflow_dispatch:
+    inputs:
+      jingle_url: { description: 'URL of the jingle (mp3)', required: false }
+      cta_url: { description: 'URL of the tutor CTA clip (mp4)', required: false }
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      JINGLE_URL: ${{ inputs.jingle_url }}
+      CTA_URL: ${{ inputs.cta_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh release view tori-feed-assets >/dev/null 2>&1 || gh release create tori-feed-assets --title "Tori feed assets" --notes "Fixed media for the Tori feed render job."
+          if [ -n "$JINGLE_URL" ]; then curl -fsSL -o jingle.mp3 "$JINGLE_URL" && gh release upload tori-feed-assets jingle.mp3 --clobber; fi
+          if [ -n "$CTA_URL" ]; then curl -fsSL -o cta_tutor.mp4 "$CTA_URL" && gh release upload tori-feed-assets cta_tutor.mp4 --clobber; fi
+          ls -la *.mp3 *.mp4 2>/dev/null || true

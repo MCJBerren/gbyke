@@ -49,3 +49,10 @@ You can add words to the list at any time.
 ## Fixed assets (Google Drive, SPA Audio)
 - Scene 1: `GBYKE_scene1_avatar_intro.mp4` (avatar bdb9c2ec…, SPA narrator voice)
 - Music: `Afro_house_quiz_take1.mp3` (the one fixed track)
+
+## Tori feed (tori_feed/)
+
+Weekly Tori feed videos for Spang Torie Academy: one tutor quiz and one scene quiz.
+`render.py` asks Make for a job every 30 minutes. A job is either *render* (build the teaser and the full video, store them in Supabase as a **draft**) or *publish* (only after M set the row to *Goedgekeurd*). The result goes back to Make, which updates the sheet "Tori Feed – productie" and mails M. The overlay (Tori-app style, Spang Torie logo in the upper right) is rendered with HyperFrames, and the edit is done with ffmpeg.
+Secrets: `MAKE_TORI_CLAIM_URL`, `MAKE_TORI_DONE_URL`, `SUPABASE_SERVICE_ROLE_KEY`. Without them, the job does nothing.
+Fixed media (jingle, tutor CTA clip) are in the release `tori-feed-assets` (workflow *Tori feed assets*).

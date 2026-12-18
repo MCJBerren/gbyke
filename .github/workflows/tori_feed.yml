@@ -1,0 +1,77 @@
+name: Tori feed render
+# Renders the weekly Tori feed videos (tutor quiz + scene quiz) and publishes them
+# only after M has set the row to "Goedgekeurd" in the sheet "Tori Feed - productie".
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Test render without Make/Supabase (none, tutor or scene)'
+        default: 'none'
+        type: choice
+        options: [none, tutor, scene]
+      q_url: { description: 'test: URL of the tutor question clip', required: false }
+      a_url: { description: 'test: URL of the tutor answer clip', required: false }
+      scene_url: { description: 'test: URL of the scene clip', required: false }
+permissions:
+  contents: read
+concurrency:
+  group: tori-feed
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CHROME_PATH: /usr/bin/google-chrome
+      MAKE_TORI_CLAIM_URL: ${{ secrets.MAKE_TORI_CLAIM_URL }}
+      MAKE_TORI_DONE_URL: ${{ secrets.MAKE_TORI_DONE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Ask Make for work
+        id: claim
+        if: ${{ github.event_name == 'schedule' || inputs.test == 'none' }}
+        run: python tori_feed/render.py claim
+      - uses: actions/setup-node@v4
+        if: ${{ steps.claim.outputs.job == 'yes' || (inputs.test && inputs.test != 'none') }}
+        with: { node-version: '22' }
+      - name: Install
+        if: ${{ steps.claim.outputs.job == 'yes' || (inputs.test && inputs.test != 'none') }}
+        run: |
+          pip install -q playwright==1.55.0
+          npm install --no-save --no-audit --no-fund hyperframes@0.10.46
+          npx hyperframes telemetry disable || true
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Render and report
+        if: ${{ steps.claim.outputs.job == 'yes' }}
+        run: python tori_feed/render.py
+      - name: Test render
+        if: ${{ inputs.test && inputs.test != 'none' }}
+        env:
+          Q_URL: ${{ inputs.q_url }}
+          A_URL: ${{ inputs.a_url }}
+          S_URL: ${{ inputs.scene_url }}
+        run: |
+          python - <<'EOF'
+          import json, os
+          kind = '${{ inputs.test }}'
+          job = json.load(open(f'tori_feed/tests/{kind}_voorbeeld.json'))
+          r = job['row']
+          if kind == 'tutor':
+              r['Video vraag'], r['Video antwoord'] = os.environ['Q_URL'], os.environ['A_URL']
+          else:
+              r['Scene video'] = os.environ['S_URL']
+          json.dump(job, open('test_job.json', 'w'))
+          EOF
+          TORI_TEST_JSON=test_job.json python tori_feed/render.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.test && inputs.test != 'none' }}
+        with:
+          name: tori-feed-test-${{ inputs.test }}
+          path: out/
+          retention-days: 7
