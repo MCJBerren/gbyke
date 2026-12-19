@@ -592,7 +592,7 @@
  },
  {
   "id": 38,
-  "status": "klaar",
+  "status": "gepost",
   "planned_by": "claude",
   "planned_on": "2026-11-22",
   "type": "husselaar",
@@ -601,7 +601,9 @@
   "hint": "Dit trek je 's ochtends aan, samen met een shirt.",
   "scene": "A bright, tidy bedroom corner with a wooden wardrobe and morning light",
   "outfit": "Green hoodie, black joggers, white sneakers without logo",
-  "extra": "m"
+  "extra": "m",
+  "made_on": "2026-12-19",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2026-12-19-38/GBYKE_2026-12-19_husselaar_bruku.mp4"
  },
  {
   "id": 39,
@@ -616,5 +618,113 @@
   "outfit": "Denim jacket, white oversized tee, beige cargo pants, clean sneakers",
   "clue": "Zonder hersenen toch een prikker in zee; je kunt er zo doorheen kijken.",
   "extra_line": "Zeedier met tentakels."
+ },
+ {
+  "id": 40,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2026-12-19",
+  "type": "code",
+  "answer": "bagasi",
+  "meaning": "bagage",
+  "hint": "Dit neem je mee in een koffer als je op reis gaat.",
+  "scene": "A busy sunny train station platform with travelers and colorful signs",
+  "outfit": "olive bomber jacket, black cargo pants, white oversized tee, plain grey sneakers"
+ },
+ {
+  "id": 41,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2026-12-19",
+  "type": "klinkers",
+  "answer": "pindakuku",
+  "meaning": "pindakoek",
+  "hint": "Een zoete traktatie met een bekende noot erin.",
+  "scene": "A lively outdoor market stall with colorful snacks on wooden tables",
+  "outfit": "blue denim jacket, beige cargo shorts, plain white tee, clean white sneakers"
+ },
+ {
+  "id": 42,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2026-12-19",
+  "type": "tweewoorden",
+  "answer": "pkinspun",
+  "words": [
+   "klein",
+   "lepel"
+  ],
+  "meaning": "theelepel",
+  "hint": "Hiermee roer je suiker door je warme drank.",
+  "scene": "A cozy sunny café terrace with small round tables and potted plants",
+  "outfit": "grey hoodie, light denim jeans, black beanie, plain sneakers"
+ },
+ {
+  "id": 43,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2026-12-19",
+  "type": "piramide",
+  "layers": 7,
+  "answer": "aiskrem",
+  "rows": [
+   "a",
+   "mi",
+   "ede",
+   "kasi",
+   "krosi",
+   "mindri"
+  ],
+  "row_meanings": [
+   "de",
+   "ik",
+   "hoofd",
+   "kast",
+   "doek",
+   "midden"
+  ],
+  "meaning": "softijs",
+  "hint": "Koude lekkernij in een hoorntje.",
+  "scene": "A sunny seaside boulevard with palm trees and a bright blue sky",
+  "outfit": "oversized yellow tee, light denim shorts, white bucket hat, plain sneakers"
+ },
+ {
+  "id": 44,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2026-12-19",
+  "type": "husselaar",
+  "answer": "ruiker",
+  "extra": "w",
+  "meaning": "bos bloemen",
+  "hint": "Dit geef je cadeau, vol kleuren en geuren.",
+  "scene": "A bright flower market street with buckets of colorful blooms",
+  "outfit": "cream hoodie, wide-leg jeans, olive bomber jacket, plain sneakers"
+ },
+ {
+  "id": 45,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2026-12-19",
+  "type": "cryptisch",
+  "answer": "groten",
+  "clue": "Seizoen dat wakker wordt na de winter, met groeiende bloemen",
+  "extra_line": "Seizoen na de winter",
+  "meaning": "lente",
+  "hint": "Het seizoen waarin alles weer begint te groeien.",
+  "scene": "A quiet city park path with blossoming trees and benches",
+  "outfit": "khaki bomber jacket, black cargo pants, navy hoodie, plain sneakers"
+ },
+ {
+  "id": 46,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2026-12-19",
+  "type": "code",
+  "answer": "forku",
+  "meaning": "vork",
+  "hint": "Hiermee prik je je eten aan tafel op.",
+  "scene": "A bright modern kitchen with a wooden table and fruit bowl",
+  "outfit": "oversized white tee, blue denim overshirt, grey cargo pants, plain sneakers"
  }
 ]
