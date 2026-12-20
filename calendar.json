@@ -607,7 +607,7 @@
  },
  {
   "id": 39,
-  "status": "klaar",
+  "status": "gepost",
   "planned_by": "claude",
   "planned_on": "2026-11-22",
   "type": "cryptisch",
@@ -617,7 +617,9 @@
   "scene": "A sunny beach boardwalk with palm trees and a few colorful beach huts",
   "outfit": "Denim jacket, white oversized tee, beige cargo pants, clean sneakers",
   "clue": "Zonder hersenen toch een prikker in zee; je kunt er zo doorheen kijken.",
-  "extra_line": "Zeedier met tentakels."
+  "extra_line": "Zeedier met tentakels.",
+  "made_on": "2026-12-20",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2026-12-20-39/GBYKE_2026-12-20_cryptisch_kwala.mp4"
  },
  {
   "id": 40,
