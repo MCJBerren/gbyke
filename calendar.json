@@ -623,7 +623,7 @@
  },
  {
   "id": 40,
-  "status": "klaar",
+  "status": "gepost",
   "planned_by": "claude",
   "planned_on": "2026-12-19",
   "type": "code",
@@ -631,7 +631,9 @@
   "meaning": "bagage",
   "hint": "Dit neem je mee in een koffer als je op reis gaat.",
   "scene": "A busy sunny train station platform with travelers and colorful signs",
-  "outfit": "olive bomber jacket, black cargo pants, white oversized tee, plain grey sneakers"
+  "outfit": "olive bomber jacket, black cargo pants, white oversized tee, plain grey sneakers",
+  "made_on": "2026-12-21",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2026-12-21-40/GBYKE_2026-12-21_code_bagasi.mp4"
  },
  {
   "id": 41,
