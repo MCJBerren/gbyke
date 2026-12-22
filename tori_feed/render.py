@@ -338,6 +338,7 @@ def do_publish(job):
     return dict(type='published', rowNumber=job.get('rowNumber'), id=fid, published_at=(r or {}).get('published_at'),
                 teaser_url=public_url('tori-media', f'feed/{fid}/teaser.mp4'),
                 tori_link=f'https://cadence-chunk-reader.mcjstudio.chatgpt.site/v/{fid}',
+                poster_url=public_url('tori-media', f'feed/{fid}/poster.jpg'),
                 caption=row.get('Caption', ''), title=row.get('Titel', ''))
 
 
