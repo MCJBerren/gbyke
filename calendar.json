@@ -651,7 +651,7 @@
  },
  {
   "id": 42,
-  "status": "klaar",
+  "status": "gepost",
   "planned_by": "claude",
   "planned_on": "2026-12-19",
   "type": "tweewoorden",
@@ -663,7 +663,9 @@
   "meaning": "theelepel",
   "hint": "Hiermee roer je suiker door je warme drank.",
   "scene": "A cozy sunny café terrace with small round tables and potted plants",
-  "outfit": "grey hoodie, light denim jeans, black beanie, plain sneakers"
+  "outfit": "grey hoodie, light denim jeans, black beanie, plain sneakers",
+  "made_on": "2026-12-23",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2026-12-23-42/GBYKE_2026-12-23_tweewoorden_pkinspun.mp4"
  },
  {
   "id": 43,
