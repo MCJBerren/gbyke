@@ -3,7 +3,7 @@ name: Tori feed render
 # only after M has set the row to "Goedgekeurd" in the sheet "Tori Feed - productie".
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '3-59/10 * * * *'
   workflow_dispatch:
     inputs:
       test:
@@ -17,6 +17,7 @@ on:
       job_b64: { description: 'test: a claimed job as base64 JSON (kind = job)', required: false }
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: tori-feed
   cancel-in-progress: false
@@ -51,6 +52,11 @@ jobs:
       - name: Render and report
         if: ${{ steps.claim.outputs.job == 'yes' }}
         run: python tori_feed/render.py
+      - name: More work may be waiting, start the next run
+        if: ${{ success() && steps.claim.outputs.job == 'yes' }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/tori_feed.yml/dispatches" \
+            -f ref=main -f 'inputs[test]=none'
       - name: Test render
         if: ${{ inputs.test && inputs.test != 'none' }}
         env:
