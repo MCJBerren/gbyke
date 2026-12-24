@@ -669,7 +669,7 @@
  },
  {
   "id": 43,
-  "status": "klaar",
+  "status": "gepost",
   "planned_by": "claude",
   "planned_on": "2026-12-19",
   "type": "piramide",
@@ -694,7 +694,9 @@
   "meaning": "softijs",
   "hint": "Koude lekkernij in een hoorntje.",
   "scene": "A sunny seaside boulevard with palm trees and a bright blue sky",
-  "outfit": "oversized yellow tee, light denim shorts, white bucket hat, plain sneakers"
+  "outfit": "oversized yellow tee, light denim shorts, white bucket hat, plain sneakers",
+  "made_on": "2026-12-24",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2026-12-24-43/GBYKE_2026-12-24_piramide_aiskrem.mp4"
  },
  {
   "id": 44,
