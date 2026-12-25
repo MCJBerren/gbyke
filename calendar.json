@@ -700,7 +700,7 @@
  },
  {
   "id": 44,
-  "status": "klaar",
+  "status": "gepost",
   "planned_by": "claude",
   "planned_on": "2026-12-19",
   "type": "husselaar",
@@ -709,7 +709,9 @@
   "meaning": "bos bloemen",
   "hint": "Dit geef je cadeau, vol kleuren en geuren.",
   "scene": "A bright flower market street with buckets of colorful blooms",
-  "outfit": "cream hoodie, wide-leg jeans, olive bomber jacket, plain sneakers"
+  "outfit": "cream hoodie, wide-leg jeans, olive bomber jacket, plain sneakers",
+  "made_on": "2026-12-25",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2026-12-25-44/GBYKE_2026-12-25_husselaar_ruiker.mp4"
  },
  {
   "id": 45,
