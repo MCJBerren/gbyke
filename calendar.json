@@ -715,7 +715,7 @@
  },
  {
   "id": 45,
-  "status": "klaar",
+  "status": "gepost",
   "planned_by": "claude",
   "planned_on": "2026-12-19",
   "type": "cryptisch",
@@ -725,7 +725,9 @@
   "meaning": "lente",
   "hint": "Het seizoen waarin alles weer begint te groeien.",
   "scene": "A quiet city park path with blossoming trees and benches",
-  "outfit": "khaki bomber jacket, black cargo pants, navy hoodie, plain sneakers"
+  "outfit": "khaki bomber jacket, black cargo pants, navy hoodie, plain sneakers",
+  "made_on": "2026-12-26",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2026-12-26-45/GBYKE_2026-12-26_cryptisch_groten.mp4"
  },
  {
   "id": 46,
