@@ -131,7 +131,12 @@ def tutor_times(row, q_len, a_len, cta_len):
     b_t = fb[0] * qs if fb else 0.70 * q_len
     ans = q_len + COUNTDOWN
     rule_rel, niet_rel = 0.30 * a_len, 0.58 * a_len
-    if aa:
+    kort = tm.get('kort') if isinstance(tm, dict) else None
+    if kort:  # compact timings: v = [A, B, end of the question clip], n = [rule, second half, end of the answer clip]
+        (va, vb, ve), (nr, nn, ne) = kort['v'], kort['n']
+        a_t, b_t = va * q_len / ve, vb * q_len / ve
+        rule_rel, niet_rel = nr * a_len / ne, nn * a_len / ne
+    elif aa:
         text = ''.join(aa['characters'])
         m = re.search(r'!', text)
         start = m.end() if m else 0
