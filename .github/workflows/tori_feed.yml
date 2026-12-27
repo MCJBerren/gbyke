@@ -53,7 +53,7 @@ jobs:
         if: ${{ steps.claim.outputs.job == 'yes' }}
         run: python tori_feed/render.py
       - name: More work may be waiting, start the next run
-        if: ${{ success() && steps.claim.outputs.job == 'yes' }}
+        if: ${{ !cancelled() && steps.claim.outputs.job == 'yes' }}
         run: |
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/tori_feed.yml/dispatches" \
             -f ref=main -f 'inputs[test]=none'

@@ -15,7 +15,7 @@
 Local test: TORI_TEST_JSON=tori_feed/tests/<file>.json python tori_feed/render.py
 (writes to out/, uploads nothing).
 """
-import json, os, re, shutil, subprocess, sys, traceback, urllib.request
+import json, os, re, shutil, subprocess, sys, time, traceback, urllib.error, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import overlay  # noqa: E402
@@ -293,8 +293,16 @@ def sb_headers(extra=None):
 def sb_upload(bucket, key, path, ctype):
     with open(path, 'rb') as f:
         data = f.read()
-    http(f'{SUPA}/storage/v1/object/{bucket}/{key}', data=data, method='POST',
-         headers=sb_headers({'Content-Type': ctype, 'x-upsert': 'true', 'Cache-Control': '3600'}), timeout=600)
+    for wait in (5, 20, 60, None):  # x-upsert makes a repeated upload safe
+        try:
+            http(f'{SUPA}/storage/v1/object/{bucket}/{key}', data=data, method='POST',
+                 headers=sb_headers({'Content-Type': ctype, 'x-upsert': 'true', 'Cache-Control': '3600'}), timeout=600)
+            return
+        except urllib.error.URLError as e:
+            if wait is None or (isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429):
+                raise
+            print(f'upload failed ({e}), trying again in {wait} s', flush=True)
+            time.sleep(wait)
 
 
 def sb_rpc(fn, args):
