@@ -179,10 +179,23 @@ def aseg(i, length):
     return f'[{i}:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=duration={length:.3f},asetpts=PTS-STARTPTS'
 
 
-def jingle_filter(i, total, loud_from=None, loud_to=None, base=0.14, loud=0.5):
-    vol = f'{base}' if loud_from is None else f"'if(between(t,{loud_from:.2f},{loud_to:.2f}),{loud},{base})'"
+MUSIC_SPEECH, MUSIC_COUNTDOWN, RAMP = 0.06, 0.25, 0.35  # music gain while the tutor talks / during the countdown
+
+
+def jingle_filter(i, total, loud_from=None, loud_to=None, base=MUSIC_SPEECH, loud=MUSIC_COUNTDOWN):
+    if loud_from is None:
+        vol = f'{base}'
+    else:  # ducked under the voice, fades up for the countdown and back down before she speaks again
+        up = f'clip((t-{loud_from:.2f})/{RAMP},0,1)'
+        down = f'clip(({loud_to:.2f}-t)/{RAMP},0,1)'
+        vol = f"'{base}+{loud - base:.4f}*min({up},{down})'"
     return (f'[{i}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=duration={total:.3f},asetpts=PTS-STARTPTS,'
             f'volume={vol}:eval=frame,afade=t=in:d=0.4,afade=t=out:st={max(0, total - 1.5):.2f}:d=1.5')
+
+
+# The voice is levelled on its own first; levelling the mix would pull the music up again in every pause.
+VOICE_MIX = ('[voice]loudnorm=I=-15:TP=-2:LRA=11,aresample=48000[vn];'
+             '[vn][mus]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.84:level=false[aout]')
 
 
 def ov_inputs(mov, ranges, first):
@@ -222,7 +235,7 @@ def build_tutor(row):
             of, '[bg][ov]overlay=0:0:format=auto,format=yuv420p[vout]',
             aseg(0, ans) + '[a0]', aseg(1, a_len) + '[a1]', '[a0][a1]concat=n=2:v=0:a=1[voice]',
             jingle_filter(2, end, t['q_end'], ans) + '[mus]',
-            '[voice][mus]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[aout]'],
+            VOICE_MIX],
            ['-i', q, '-i', a, *J, *oa], full)
     # teaser: question (+ countdown) -> "download the Tori app" clip
     tl = ans + cl
@@ -231,7 +244,7 @@ def build_tutor(row):
             of, '[bg][ov]overlay=0:0:format=auto,format=yuv420p[vout]',
             aseg(0, ans) + '[a0]', aseg(1, cl) + '[a1]', '[a0][a1]concat=n=2:v=0:a=1[voice]',
             jingle_filter(2, tl, t['q_end'], ans) + '[mus]',
-            '[voice][mus]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[aout]'],
+            VOICE_MIX],
            ['-i', q, '-i', c, *J, *oa], teaser)
     poster_t = min(t['b'] + 1.2, ans - 0.5)
     return full, teaser, poster_t, end
