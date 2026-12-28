@@ -731,7 +731,7 @@
  },
  {
   "id": 46,
-  "status": "klaar",
+  "status": "gepost",
   "planned_by": "claude",
   "planned_on": "2026-12-19",
   "type": "code",
@@ -739,6 +739,8 @@
   "meaning": "vork",
   "hint": "Hiermee prik je je eten aan tafel op.",
   "scene": "A bright modern kitchen with a wooden table and fruit bowl",
-  "outfit": "oversized white tee, blue denim overshirt, grey cargo pants, plain sneakers"
+  "outfit": "oversized white tee, blue denim overshirt, grey cargo pants, plain sneakers",
+  "made_on": "2026-12-28",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2026-12-28-46/GBYKE_2026-12-28_code_forku.mp4"
  }
 ]
