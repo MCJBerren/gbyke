@@ -742,5 +742,109 @@
   "outfit": "oversized white tee, blue denim overshirt, grey cargo pants, plain sneakers",
   "made_on": "2026-12-28",
   "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2026-12-28-46/GBYKE_2026-12-28_code_forku.mp4"
+ },
+ {
+  "id": 47,
+  "status": "gepost",
+  "planned_by": "claude",
+  "planned_on": "2027-01-01",
+  "type": "klinkers",
+  "answer": "kapelka",
+  "meaning": "vlinder",
+  "hint": "Je ziet hem op zonnige dagen tussen de bloemen fladderen.",
+  "scene": "A quiet city square with pastel facades and soft morning light.",
+  "outfit": "A lavender bomber jacket, loose cream jeans, and unbranded white sneakers.",
+  "made_on": "2027-01-01",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2027-01-01-47/GBYKE_2027-01-01_klinkers_kapelka.mp4"
+ },
+ {
+  "id": 48,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2027-01-01",
+  "type": "tweewoorden",
+  "answer": "seiplanga",
+  "meaning": "schap",
+  "hint": "Hierop geef je je mooiste spullen een vaste plek.",
+  "scene": "An open courtyard with geometric paving and warm afternoon shadows.",
+  "outfit": "An oversized navy tee, sand cargo trousers, and unbranded grey sneakers.",
+  "words": [
+   "kant",
+   "plank"
+  ]
+ },
+ {
+  "id": 49,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2027-01-01",
+  "type": "piramide",
+  "answer": "godo",
+  "meaning": "uitgehollde kalebas",
+  "hint": "Een gedroogde vrucht krijgt zo een tweede leven als gebruiksvoorwerp.",
+  "scene": "A pedestrian bridge with clean railings and a softly blurred skyline.",
+  "outfit": "A light denim jacket, a plain white tee, charcoal cargos, and unbranded sneakers.",
+  "layers": 4,
+  "rows": [
+   "o",
+   "go",
+   "odo"
+  ],
+  "row_meanings": [
+   "zullen",
+   "procedure",
+   "spreekwoord"
+  ]
+ },
+ {
+  "id": 50,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2027-01-01",
+  "type": "husselaar",
+  "answer": "futubal",
+  "meaning": "voetbal",
+  "hint": "Met elf spelers probeer je samen het andere doel te bereiken.",
+  "scene": "A covered shopping arcade with patterned tiles and diffuse daylight.",
+  "outfit": "A forest-green hoodie, relaxed black jeans, and unbranded cream sneakers.",
+  "extra": "z"
+ },
+ {
+  "id": 51,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2027-01-01",
+  "type": "cryptisch",
+  "answer": "pianoman",
+  "meaning": "pianist",
+  "hint": "Deze artiest zit tijdens een optreden vaak op een kruk.",
+  "scene": "A sunlit residential street with colorful doors and shallow depth of field.",
+  "outfit": "A cropped beige utility jacket, a black oversized tee, wide denim, and unbranded sneakers.",
+  "clue": "Toetsenwerker die liever vleugels dan schermen gebruikt.",
+  "extra_line": "Vleugels hebben hier toetsen, geen veren."
+ },
+ {
+  "id": 52,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2027-01-01",
+  "type": "code",
+  "answer": "droifi",
+  "meaning": "druif",
+  "hint": "Deze kleine ronde snack groeit gezellig met vele anderen bij elkaar.",
+  "scene": "A modern tram stop with glass panels and soft evening light.",
+  "outfit": "A cobalt windbreaker, stone cargo trousers, and unbranded white sneakers."
+ },
+ {
+  "id": 53,
+  "status": "klaar",
+  "planned_by": "claude",
+  "planned_on": "2027-01-01",
+  "type": "klinkers",
+  "answer": "presenti",
+  "meaning": "geschenk",
+  "hint": "Met een strik erom wordt de verrassing nog groter.",
+  "scene": "A quiet canal-side walkway with brick buildings in the background.",
+  "outfit": "A rust-colored hoodie, an oversized denim vest, black cargos, and unbranded sneakers."
  }
 ]
