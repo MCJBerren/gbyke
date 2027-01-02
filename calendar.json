@@ -759,7 +759,7 @@
  },
  {
   "id": 48,
-  "status": "klaar",
+  "status": "gepost",
   "planned_by": "claude",
   "planned_on": "2027-01-01",
   "type": "tweewoorden",
@@ -771,7 +771,9 @@
   "words": [
    "kant",
    "plank"
-  ]
+  ],
+  "made_on": "2027-01-02",
+  "video_url": "https://github.com/MCJBerren/gbyke/releases/download/quiz-2027-01-02-48/GBYKE_2027-01-02_tweewoorden_seiplanga.mp4"
  },
  {
   "id": 49,
